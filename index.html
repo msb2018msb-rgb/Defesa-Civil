@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defesa Civil - Sistema de Vistoria</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Google API Libraries -->
+    <script src="https://apis.google.com/js/api.js"></script>
+    <script src="https://accounts.google.com/gsi/client"></script>
+    <style>
+        :root {
+            --bg-orange-official: #f97316;
+        }
+        body {
+            background-color: var(--bg-orange-official);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        /* Garantir que o formulário pareça uma folha A4 Retrato */
+        #vistoria-report {
+            background-color: white;
+            width: 100%;
+            max-width: 850px; /* Largura proporcional para A4 Retrato */
+            margin: 20px auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            color: black !important;
+        }
+        
+        /* Correção global para garantir fundo branco em inputs */
+        input, select, textarea {
+            background-color: white !important;
+            color: black !important;
+        }
+
+        @media print {
+            @page {
+                size: portrait;
+                margin: 0;
+            }
+            body {
+                background: white !important;
+                display: block;
+            }
+            #vistoria-report {
+                margin: 0 !important;
+                box-shadow: none !important;
+                width: 210mm !important; /* Largura total A4 Retrato */
+                max-width: none !important;
+                transform: none !important;
+            }
+            .print\:hidden { display: none !important; }
+            section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                border: 1px solid #eee !important;
+                margin-bottom: 15px !important;
+            }
+            iframe, img, video {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0"
+  }
+}
+</script>
+</head>
+<body class="text-gray-900">
+    <div id="root" class="w-full"></div>
+</body>
+</html>

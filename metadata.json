@@ -1,0 +1,8 @@
+{
+  "name": "Defesa Civil - Sistema de Vistoria",
+  "description": "Aplicativo profissional para vistoria técnica da Defesa Civil com suporte a comando de voz, registro de evidências e validação de auditoria.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
